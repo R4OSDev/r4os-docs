@@ -3,23 +3,59 @@
 
 Aktueller veröffentlichter Satz
 --------------------------------
-SDK 0.64.237, Contract 0.64.101 und Libraries 0.64.72 gehören zu R4OS 0.94.26
-mit Kernel 0.1.506. Die 16 Buildprofile, die Komponentensätze und
-167 exportierte Werkzeug- und Runtime-Dateien wurden aus den gelieferten
-Archiven geprüft. Dazu kamen 12 Systembibliotheken und je ein frisch
-erzeugtes Zig-, C- und Rust-Konsolenprojekt auf Linux. Package.ps1 Verify
-bestätigte den vollständigen öffentlichen Dateisatz.
-https://github.com/R4OSDev/r4os-sdk/releases/tag/v0.64.237
+SDK 0.64.246, Contract 0.64.105 und Libraries 0.64.78.
+Download: https://github.com/R4OSDev/r4os-core/releases/tag/v0.64.246
+Core-Commit des SDK: 08b43edffa5097e5ff6a3178f3529b7bd1470f6a
+SHA-256 von SDK-Release.json: 48475e0c247479902fc571bf4d29dc412b6077dc010b0086c669c4e3298049d3
+Der Satz umfasst 16 Buildprofile und zwölf Systemlibraries. Die eingefrorenen
+Recovery-Komponenten stammen aus e2899fce393a735fe82e35cd2208c607096db42a
+(Recovery 0.1.78). Die Distribution versioniert ihr Recovery-Artefakt separat.
 
-Profiles/Build.json, Tools.json und Components.json bestimmen die Auswahl.
-Die Recovery-Quelle des SDK ist 0.1.78 aus Commit
-e2899fce393a735fe82e35cd2208c607096db42a. Die beiden R4OS-Profile enthalten das eigenständig
-veröffentlichte Recovery 0.1.86. README.txt, SDK-Release.json,
-SDK-Qualification.json und Deployment/Release09426.txt dokumentieren den Satz.
+Externe Installation unter PowerShell 7
+--------------------------------------
+Alle elf Release-Dateien in Payload/ herunterladen. Unter Linux im Verzeichnis
+Payload/ mit sha256sum -c SHA256SUMS.txt prüfen. Unter Windows und Linux
+funktioniert folgende PowerShell-Prüfung vom übergeordneten Verzeichnis:
 
-Die folgenden Entwicklungs-, Migrations- und Freigabeabschnitte sind datierte
-historische Belege. Ihre damaligen Versionen und noch ausstehenden Schritte
-beschreiben den jeweiligen Zeitpunkt, nicht die aktuelle Paketauswahl.
+  foreach ($line in Get-Content ./Payload/SHA256SUMS.txt) {
+    $digest, $name = $line -split '\s+', 2
+    if ((Get-FileHash (Join-Path ./Payload $name.TrimStart('*')) -Algorithm SHA256).Hash -ine $digest) { throw $name }
+  }
+  foreach ($archive in Get-ChildItem ./Payload/*.tar.gz) {
+    tar -xzf $archive.FullName
+    if ($LASTEXITCODE) { throw $archive.Name }
+  }
+  $r = (Get-Location).Path
+  $roots = @{contract="$r/CONTRACT"; libraries="$r/LIBRARIES"}
+  foreach ($part in 'SDK','Contract','Libraries') {
+    $roots["recovery-"+$part.ToLowerInvariant()] = "$r/RECOVERY/Platform/$part"
+  }
+  $roots | ConvertTo-Json | Set-Content -Encoding utf8NoBOM ./roots.json
+  pwsh -File ./SDK/Tools/Profile.ps1 -Action Validate -SdkRoot ./SDK
+  pwsh -File ./SDK/Tools/Package.ps1 -Action Verify -SdkRoot ./SDK -Manifest ./Payload/SDK-Release.json -PayloadRoot ./Payload -RootsFile ./roots.json -ToolsRoot ./Tools -Output ./verified.json
+  & ./SDK/Tools/Setup.ps1 -InstallRoot "$r/Install" -Tools @('zig','rust')
+  & ./SDK/Tools/Setup.ps1 -InstallRoot "$r/Install" -Tools @('zig','rust') -Check
+
+Beispielprojekte aus diesem Verzeichnis erzeugen und bauen:
+
+  $templates = @{ Zig='R4OS.Host_Zig_Console'; C='R4OS.Host_C_Console'; Rust='R4OS.R4X_Rust_Console' }
+  $paths = @{SdkRoot="$r/SDK"; ContractRoot="$r/CONTRACT"; ToolsRoot="$r/Tools"; InstallRoot="$r/Install"}
+  foreach ($lang in 'Zig','C','Rust') {
+    $project = "$r/Projects/$lang"
+    & ./SDK/Tools/New-Project.ps1 @paths -ProjectName ("CORE"+$lang.ToUpperInvariant()) -TemplateId $templates[$lang] -Directory $project
+    $entry = if ($lang -eq 'Rust') { 'Build-RustModule.ps1' } else { 'Build-Project.ps1' }
+    & pwsh -File "./SDK/Tools/$entry" @paths -ProjectRoot $project -LibrariesRoot "$r/LIBRARIES" -ZigRoot "$r/Install/Toolchains/Zig" -OutputRoot "$r/Built/$lang" -CacheRoot "$r/Cache/$lang"
+    if ($LASTEXITCODE) { throw "Build fehlgeschlagen: $lang" }
+  }
+
+0.95.67: Unter Linux waren die Projekt-Checkouts ausgeblendet. Werkzeuge
+und Compiler wurden frisch installiert. Paket- und Profilprüfung bestanden;
+die SHA-256 der drei R4M0-Dateien stimmen mit ihren SDK-Baubelegen überein.
+  COREZIG.R4X  3662c997b45156f52fe3c726f056a8c500c454cecbfb65a0117b858765a09e6c
+  COREC.R4X  fa88ed1b0aab9cfaf07bea2c5238393b9e2695c7f22c1beacd903bdfccec192a
+  CORERUST.R4X  63faf9413110d1e3ba5f668dcb48de365849e88860fb80766d0fea0b101ebdb8
+Das Paket enthält die Windows-Werkzeuge. Der native Ausführungsbeleg stammt
+von Linux. Die Integration auf Studio erfolgt separat durch den Betreiber.
 
 Historische Entwicklungs- und Freigabebelege
 ------------------------------------------

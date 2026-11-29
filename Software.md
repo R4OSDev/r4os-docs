@@ -5,9 +5,9 @@ document are relative to the portable workspace root on Windows or Linux.
 
 | Component | Workspace location | Responsibility |
 | --- | --- | --- |
-| Platform contract | `Repositories/Contract/` | Shared API, ABI, R4M0 and manifest contracts |
-| SDK | `Repositories/SDK/` | Zig/C startup, facades, templates and module builds |
-| Kernel | `Repositories/Kernel/` | Boot-critical and privileged system mechanisms |
+| Platform contract | `Repositories/Core/Contract/` | Shared API, ABI, R4M0 and manifest contracts |
+| SDK | `Repositories/Core/SDK/` | Zig/C startup, facades, templates and module builds |
+| Kernel | `Repositories/Core/Kernel/` | Boot-critical and privileged system mechanisms |
 | Runtime libraries | `Repositories/Libraries/` | Independent R4L contracts and implementations |
 | Applications | `Repositories/Apps/` | User-facing and system R4X programs |
 | Services | `Repositories/Services/` | Long-running R4X services |

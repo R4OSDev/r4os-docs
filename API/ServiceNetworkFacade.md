@@ -61,7 +61,7 @@ service message size or queue depth.
 
 The web facade composes the existing DNS/TCP, HTTP and TLS owners. The update
 client uses UPDSVC and the shared update-service contract in
-`Repositories/SDK/r4os/update_service_contract.zig`; all clients observe the
+`Repositories/Core/SDK/r4os/update_service_contract.zig`; all clients observe the
 same durable job rather than starting private installers.
 
 Zig and C wrappers share generated layouts and are validated by the SDK and

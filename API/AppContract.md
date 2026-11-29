@@ -6,7 +6,7 @@
 the explicit borrowed `R4App` facade with `r4_app2_facade`; it is a view over
 that current context. App objects and their borrowed facades keep their
 documented entry, move and callback lifetimes. The canonical layouts and
-operations come from `Repositories/Contract/API/ApiContract.json` and
+operations come from `Repositories/Core/Contract/API/ApiContract.json` and
 `API/Generation2.json`.
 
 ## Profiles and groups
@@ -44,6 +44,6 @@ gain ownership or reap rights.
 Independent Runtime-R4Ls are initialized from `app.startContext()`. They are
 not platform groups and do not appear as additional fields on `App`.
 
-Implementations are in `Repositories/SDK/r4os/app2.zig` and `app_contract.zig` and the
-matching C headers below `Repositories/SDK/Shared/C/`; generated Contract
+Implementations are in `Repositories/Core/SDK/r4os/app2.zig` and `app_contract.zig` and the
+matching C headers below `Repositories/Core/SDK/Shared/C/`; generated Contract
 conformance checks keep both languages aligned.

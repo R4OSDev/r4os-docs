@@ -27,10 +27,10 @@ repository and remains independently installable and updatable.
 Generated truth
 ---------------
 
-`Repositories/Contract/API/ApiContract.json` generates the platform ABI,
+`Repositories/Core/Contract/API/ApiContract.json` generates the platform ABI,
 group tables, payload layouts, operation semantics and language-conformance
 fixtures. The authoritative generated files live in
-`Repositories/Contract/Generated/`. The copies in this directory are kept in
+`Repositories/Core/Contract/Generated/`. The copies in this directory are kept in
 sync for readers:
 
 - `PayloadTypes.md`

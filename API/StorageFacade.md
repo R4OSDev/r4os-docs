@@ -102,8 +102,8 @@ before/after generation, failed index and atomic commit status. The Zig and C
 facades neither allocate nor retain those buffers. Individual typed Set/Delete methods remain separate explicit operations;
 they do not emulate a missing atomic batch operation.
 
-Implementations are in `Repositories/SDK/r4os/app_storage.zig`, the matching
-C headers under `Repositories/SDK/Shared/C/` and the independent R4STD unit
+Implementations are in `Repositories/Core/SDK/r4os/app_storage.zig`, the matching
+C headers under `Repositories/Core/SDK/Shared/C/` and the independent R4STD unit
 under `Repositories/Libraries/R4STD/`.
 
 ## Physical devices and exclusive maintenance

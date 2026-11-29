@@ -9,7 +9,7 @@ The public program interface has two layers:
    with its own versioned function table.
 
 The canonical platform schema is
-`Repositories/Contract/API/ApiContract.json`. Generated Zig/C layouts,
+`Repositories/Core/Contract/API/ApiContract.json`. Generated Zig/C layouts,
 kernel tables and the references in this directory must agree with it. The
 SDK adds typed facades but does not define a second ABI.
 

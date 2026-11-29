@@ -2,7 +2,7 @@
 
 `module.R4MF` is the single project, build and image truth for one R4OS
 module. The formal grammar and validation rules are owned by
-`Repositories/Contract/Module/R4MFv2.txt`.
+`Repositories/Core/Contract/Module/R4MFv2.txt`.
 
 A minimal application manifest looks like:
 

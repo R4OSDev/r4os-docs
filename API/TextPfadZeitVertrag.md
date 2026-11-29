@@ -1,7 +1,7 @@
 ﻿# Text, path and time contract
 
 The numeric and machine-readable truth remains in
-`Repositories/Contract/API/ApiContract.json` and the R4STD library contract.
+`Repositories/Core/Contract/API/ApiContract.json` and the R4STD library contract.
 This document explains the distinctions without duplicating constants.
 
 ## Text
@@ -104,8 +104,8 @@ rounded so that a finite timeout never fires early, and late delivery remains
 measurable. Missing or failed one-shot support falls back explicitly to the
 periodic PIT granularity without changing the deadline epoch.
 
-Zig implementations are under `Repositories/SDK/r4os/`; C layouts are under
-`Repositories/SDK/Shared/C/`; R4STD bindings are under
+Zig implementations are under `Repositories/Core/SDK/r4os/`; C layouts are under
+`Repositories/Core/SDK/Shared/C/`; R4STD bindings are under
 `Repositories/Libraries/R4STD/Bindings/`.
 
 0.88.82 – U+2013: unveränderte Textbytes und begrenzte Fontabdeckung

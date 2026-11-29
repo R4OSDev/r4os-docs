@@ -33,7 +33,7 @@ Der Entwickler schreibt keinen Entry-Assembler, verarbeitet keinen rohen
 ## Profile
 
 Die Build-/SDK-Auswahl gehoert den drei SDK-Profildateien unter
-`Repositories/SDK/Profiles/`. `ApiContract.json` beschreibt die gemeinsamen
+`Repositories/Core/SDK/Profiles/`. `ApiContract.json` beschreibt die gemeinsamen
 App-Klassen- und Gruppenanforderungen:
 
 | Profil | App-Klasse | Pflichtgruppen | Optionale Gruppen |

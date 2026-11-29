@@ -1,22 +1,18 @@
 ﻿Current published R4OS SDK
 ==========================
 
-SDK 0.64.237, Contract 0.64.101 and Libraries 0.64.72 are the published SDK set
-for R4OS 0.94.26 with Kernel 0.1.506. GitHub release 450410106 points to
-SDK commit c5871c461d6fa322ade20955c5a9ddfe7743c0e5.
-https://github.com/R4OSDev/r4os-sdk/releases/tag/v0.64.237
+SDK 0.64.249, Contract 0.64.105 and Libraries 0.64.80 form the standalone
+package for Studio and R4OS Server. The Core repository contains the kernel,
+platform contract and SDK under Kernel/, Contract/ and SDK/.
+https://github.com/R4OSDev/r4os-core/releases/tag/v0.64.249
 
-SDK-Release.json and SHA256SUMS.txt identify the eleven public assets. The
-release checks covered 16 build profiles, the selected component sets,
-167 exported tool and runtime files, and 12 system libraries. Fresh
-Zig, C and Rust console projects built on Linux from the extracted package.
-Package.ps1 Verify also passed on the complete anonymous downloads.
-
-Profiles/Components.json selects Recovery source 0.1.78 at
-e2899fce393a735fe82e35cd2208c607096db42a. The official R4OS images use the separately released
-Recovery 0.1.86. Profiles/Build.json, Tools.json and Components.json define the
-selection. Use Tools/Package.ps1 to verify an SDK payload against its manifest,
-source roots and tools. Details and checksums are in Deployment/Release09426.txt.
+SDK source commit: ad7077735a9398d96e7556a88ceb621e1a4a0179
+SDK-Release.json SHA-256: ea655555c862230d9fcb82ecf2cae18fef5bea07b734ae9d274e10a873cb0907
+Use the eleven public release files together. Profiles.txt gives the tested
+PowerShell commands for installation, SDK verification and building new Zig,
+C and Rust projects. R4OS Server discovers the release from Core and installs
+its tools in the server's own build environment. Earlier SDK archives are available
+under the history/sdk/tags/ release tags in r4os-core.
 
 Historical ownership and release notes
 --------------------------------------
@@ -40,7 +36,7 @@ support, templates, C headers and generic Runtime-R4L helpers. The separate
 Contract repository remains the canonical API and ABI source.
 
 Historical matching release (0.89.X): SDK0.64.152 / Contract0.64.76 / Libraries0.64.49,
-https://github.com/R4OSDev/r4os-sdk/releases/tag/v0.64.152.
+https://github.com/R4OSDev/r4os-core/releases/tag/history/sdk/tags/v0.64.152.
 All public assets were fully downloaded without authentication and compared
 with qualified originals by length/SHA256. Fresh Rust, Zig and C consumers
 passed normal builds and offline repeats from both local and public archives.
@@ -266,7 +262,7 @@ missing-function result without a substitute watcher or directory scan.
 
 Abgestimmtes SDK0.88-Endrelease (01.11.2026)
 ------------------------------------------
-Veroeffentlicht: https://github.com/R4OSDev/r4os-sdk/releases/tag/v0.64.127
+Veroeffentlicht: https://github.com/R4OSDev/r4os-core/releases/tag/history/sdk/tags/v0.64.127
 SDK0.64.127 / Contract0.64.68 / Libraries0.64.40 mit getrennten sauberen
 Quellarchiven und normalem technical=false Hostwerkzeugarchiv. Alle9
 oeffentlichen Assets sind vollstaendig heruntergeladen und in Laenge/SHA256
